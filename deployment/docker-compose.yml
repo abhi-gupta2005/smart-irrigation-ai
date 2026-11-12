@@ -1,0 +1,102 @@
+# Smart Irrigation – full stack with Docker Compose.
+#
+#   cd deployment
+#   copy .env.example .env        (Linux/macOS: cp .env.example .env)   then edit the passwords
+#   docker compose up -d --build                    -> web app on http://localhost:3000 (mock mode)
+#   docker compose --profile mqtt up -d --build     -> also starts the MQTT broker for real ESP32s
+#
+# The "mqtt" profile needs certificates and a password file first: see docs/MQTT.md.
+# NOTE: this file was validated with `docker compose config`, but the images were not built in
+# the environment where the project was developed (no Docker daemon there). See docs/TESTING.md.
+name: smartirrigation
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartirrigation
+      POSTGRES_USER: smartirrigation
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deployment/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartirrigation -d smartirrigation"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql://smartirrigation:${POSTGRES_PASSWORD}@postgres:5432/smartirrigation
+      AUTO_CREATE_TABLES: "false"            # the image runs `alembic upgrade head` on start
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deployment/.env}
+      AUTH_PROVIDER: ${AUTH_PROVIDER:-local}
+      REQUIRE_EMAIL_VERIFICATION: ${REQUIRE_EMAIL_VERIFICATION:-false}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+      LOCAL_STORAGE_DIR: /srv/backend/storage
+      CORS_ORIGINS: ${FRONTEND_URL:-http://localhost:3000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      SIMULATOR_ENABLED: ${SIMULATOR_ENABLED:-true}
+      MQTT_ENABLED: ${MQTT_ENABLED:-false}
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "8883"
+      MQTT_TLS: "true"
+      MQTT_CA_CERT: /srv/mqtt/certs/ca.crt
+      MQTT_USERNAME: backend
+      MQTT_PASSWORD: ${MQTT_BACKEND_PASSWORD:-}
+      MQTT_PASSWD_FILE: ${MQTT_PASSWD_FILE:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - storage:/srv/backend/storage
+      - models:/srv/ai_engine/models
+      - ../mqtt/config:/srv/mqtt/config
+      - ../mqtt/certs:/srv/mqtt/certs:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ../frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    profiles: ["mqtt"]
+    restart: unless-stopped
+    volumes:
+      - ../mqtt/config:/mosquitto/config
+      - ../mqtt/certs:/mosquitto/certs:ro
+      - mqttdata:/mosquitto/data
+    ports:
+      - "8883:8883"
+
+volumes:
+  pgdata:
+  storage:
+  models:
+  mqttdata:

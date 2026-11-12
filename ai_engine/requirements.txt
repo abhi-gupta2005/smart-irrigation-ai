@@ -1,0 +1,11 @@
+# AI engine – water prediction + crop-health screening.
+# scikit-learn and xgboost are pinned: the shipped model files (ai_engine/models/water_prediction)
+# were pickled with exactly these versions. If you install other versions, retrain once:
+#     python -m ai_engine.training.train_water_model
+numpy>=2.1
+pandas>=2.2
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib>=1.4
+opencv-python-headless>=4.10
+matplotlib>=3.9

@@ -1,0 +1,16 @@
+# Used when building backend/Dockerfile from the repository root.
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+.venv
+frontend
+firmware
+docs
+tests
+deployment
+mqtt/certs
+backend/.env
+backend/storage
+backend/*.db
+ai_engine/data/water_training.csv
+ai_engine/data/crop_images

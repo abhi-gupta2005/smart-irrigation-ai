@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1570 900" width="1570" height="900" role="img" aria-label="Smart Irrigation system architecture">
+<defs>
+<marker id="arrow-1b1d1f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b1d1f"/></marker>
+<marker id="arrow-1b1d1f-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1b1d1f"/></marker>
+<marker id="arrow-1f7a4d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a4d"/></marker>
+<marker id="arrow-1f7a4d-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1f7a4d"/></marker>
+<marker id="arrow-2a78d6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker>
+<marker id="arrow-2a78d6-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#2a78d6"/></marker>
+<marker id="arrow-b7791f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b7791f"/></marker>
+<marker id="arrow-b7791f-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b7791f"/></marker>
+<marker id="arrow-6b7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+<marker id="arrow-6b7280-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#6b7280"/></marker>
+</defs>
+<rect width="1570" height="900" fill="#ffffff"/>
+<text x="40" y="44" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="21" fill="#1b1d1f" font-weight="bold" text-anchor="start">Smart Irrigation with ML-Based Water Prediction – system architecture</text>
+<text x="40" y="68" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Solid arrows: data that flows in real-hardware mode. Dashed: the built-in simulator used in mock mode (everything it produces is labelled SIMULATED).</text>
+<rect x="30" y="120" width="300" height="560" rx="14" fill="none" stroke="#1f7a4d" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="46" y="112" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1f7a4d" font-weight="bold" text-anchor="start">FIELD – one controller per irrigation zone</text>
+<rect x="50" y="140" width="260" height="118" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="64" y="164" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Sensors</text>
+<text x="64" y="184" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">capacitive soil moisture · DHT22</text>
+<text x="64" y="201" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">BH1750 light · rain board</text>
+<text x="64" y="218" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">YF-S201 flow · tank level</text>
+<rect x="50" y="300" width="260" height="190" rx="9" fill="#eef5f0" stroke="#1f7a4d" stroke-width="1.5"/>
+<text x="64" y="324" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">ESP32 DevKit V1 firmware</text>
+<text x="64" y="344" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">calibration + median filtering</text>
+<text x="64" y="361" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">safety task every 250 ms</text>
+<text x="64" y="378" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">validates every pump command</text>
+<text x="64" y="395" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">dry-run, tank, time, volume limits</text>
+<text x="64" y="412" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">offline buffer + fail-safe rule</text>
+<text x="64" y="429" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">emergency-stop latch (NVS)</text>
+<rect x="50" y="532" width="260" height="126" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="64" y="556" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Actuators</text>
+<text x="64" y="576" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">12 V pump + 2 solenoid valves</text>
+<text x="64" y="593" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">logic-level MOSFET drivers</text>
+<text x="64" y="610" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">flyback diodes, gate pull-downs</text>
+<text x="64" y="627" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">separate fused 12 V rail</text>
+<polyline points="180,258 180,300" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1f7a4d)"/>
+<polyline points="180,490 180,532" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1f7a4d)"/>
+<rect x="440" y="300" width="220" height="190" rx="9" fill="#eef3fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="454" y="324" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">MQTT broker</text>
+<text x="454" y="344" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Mosquitto 2</text>
+<text x="454" y="361" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">TLS on port 8883 only</text>
+<text x="454" y="378" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">one login per device</text>
+<text x="454" y="395" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">topic ACL: a device can only</text>
+<text x="454" y="412" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">use its own topics</text>
+<polyline points="310,360 440,360" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-2a78d6)"/>
+<text x="386" y="334" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#2a78d6" font-weight="bold" text-anchor="middle">telemetry · status</text>
+<text x="386" y="350" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#2a78d6" font-weight="bold" text-anchor="middle">ack · alerts</text>
+<polyline points="440,440 310,440" fill="none" stroke="#b7791f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<text x="375" y="460" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#b7791f" font-weight="bold" text-anchor="middle">commands</text>
+<rect x="730" y="120" width="520" height="560" rx="14" fill="none" stroke="#1b1d1f" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="746" y="112" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="bold" text-anchor="start">SERVER – FastAPI backend (Python)</text>
+<rect x="750" y="140" width="230" height="120" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="764" y="164" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Background workers</text>
+<text x="764" y="184" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">schedules · AI-assisted cycle</text>
+<text x="764" y="201" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">offline detection</text>
+<text x="764" y="218" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">command expiry · weather refresh</text>
+<rect x="1000" y="140" width="230" height="120" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="1014" y="164" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">REST API  /api/v1</text>
+<text x="1014" y="184" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">auth · farms · fields · zones</text>
+<text x="1014" y="201" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">devices · sensors · irrigation</text>
+<text x="1014" y="218" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">ai · predictions · analytics</text>
+<rect x="750" y="310" width="230" height="170" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="764" y="334" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">MQTT ingestion</text>
+<text x="764" y="354" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">validates every payload</text>
+<text x="764" y="371" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">stores readings (invalid values</text>
+<text x="764" y="388" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">become NULL, not errors)</text>
+<text x="764" y="405" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">tracks acknowledgements</text>
+<text x="764" y="422" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">raises alerts + notifications</text>
+<rect x="1000" y="310" width="230" height="170" rx="9" fill="#fdf6e7" stroke="#b7791f" stroke-width="1.5"/>
+<text x="1014" y="334" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Decision engine</text>
+<text x="1014" y="354" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">manual · scheduled · AI-assisted</text>
+<text x="1014" y="371" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">safety checks always win</text>
+<text x="1014" y="388" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">user limits clamp the amount</text>
+<text x="1014" y="405" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">rain deferral, daily cap</text>
+<text x="1014" y="422" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">the ML only suggests</text>
+<rect x="750" y="530" width="480" height="130" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="764" y="554" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">AI engine</text>
+<text x="764" y="574" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Water prediction: XGBoost / Random Forest / Gradient Boosting vs. FAO-56 ET baseline</text>
+<text x="764" y="591" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Crop-health screening: OpenCV colour + spot analysis (observations, not diagnoses)</text>
+<text x="764" y="608" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Crop identification: PyTorch pipeline – inactive until trained on labelled images</text>
+<polyline points="660,395 750,395" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-2a78d6)" marker-start="url(#arrow-2a78d6-start)"/>
+<polyline points="865,260 865,285 1060,285 1060,310" fill="none" stroke="#1b1d1f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1b1d1f)"/>
+<polyline points="1150,260 1150,310" fill="none" stroke="#1b1d1f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1b1d1f)"/>
+<polyline points="1115,480 1115,530" fill="none" stroke="#1b1d1f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1b1d1f)"/>
+<text x="1126" y="510" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#1b1d1f" font-weight="bold" text-anchor="start">asks for a prediction</text>
+<polyline points="1000,440 990,440 990,505 700,505 700,440 660,440" fill="none" stroke="#b7791f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-b7791f)"/>
+<text x="845" y="500" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#b7791f" font-weight="bold" text-anchor="middle">validated command</text>
+<rect x="1330" y="140" width="200" height="190" rx="9" fill="#eef5f0" stroke="#1f7a4d" stroke-width="1.5"/>
+<text x="1344" y="164" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Next.js web app</text>
+<text x="1344" y="184" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">dashboard + live sensors</text>
+<text x="1344" y="201" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">farm / device management</text>
+<text x="1344" y="218" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">irrigation control</text>
+<text x="1344" y="235" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">camera crop analysis</text>
+<text x="1344" y="252" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">analytics · CSV / PDF</text>
+<text x="1344" y="269" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">notifications · settings</text>
+<polyline points="1330,200 1230,200" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1f7a4d)" marker-start="url(#arrow-1f7a4d-start)"/>
+<text x="1290" y="188" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#1f7a4d" font-weight="bold" text-anchor="middle">HTTPS</text>
+<text x="1290" y="220" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#1f7a4d" font-weight="bold" text-anchor="middle">JSON</text>
+<rect x="750" y="750" width="230" height="110" rx="9" fill="#eef3fb" stroke="#2a78d6" stroke-width="1.5"/>
+<text x="764" y="774" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">PostgreSQL</text>
+<text x="764" y="794" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">19 tables · UUID keys · UTC</text>
+<text x="764" y="811" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">migrations (Alembic)</text>
+<text x="764" y="828" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">SQLite for the quick start</text>
+<rect x="1000" y="750" width="230" height="110" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="1014" y="774" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Crop image storage</text>
+<text x="1014" y="794" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">local folder, or</text>
+<text x="1014" y="811" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Supabase Storage (optional)</text>
+<polyline points="865,682 865,750" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-2a78d6)" marker-start="url(#arrow-2a78d6-start)"/>
+<polyline points="1115,682 1115,750" fill="none" stroke="#1b1d1f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-1b1d1f)" marker-start="url(#arrow-1b1d1f-start)"/>
+<rect x="1330" y="390" width="200" height="100" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="1344" y="414" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Open-Meteo</text>
+<text x="1344" y="434" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">current weather + 7-day</text>
+<text x="1344" y="451" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">forecast per farm location</text>
+<polyline points="1330,440 1254,440" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-6b7280)"/>
+<text x="1292" y="430" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#6b7280" font-weight="bold" text-anchor="middle">weather</text>
+<rect x="1330" y="550" width="200" height="110" rx="9" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.5"/>
+<text x="1344" y="574" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Supabase (optional)</text>
+<text x="1344" y="594" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Auth: verification and</text>
+<text x="1344" y="611" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">recovery e-mails</text>
+<text x="1344" y="628" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">Storage: crop photos</text>
+<polyline points="1330,605 1254,605" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-6b7280)" marker-start="url(#arrow-6b7280-start)"/>
+<rect x="440" y="140" width="220" height="110" rx="9" fill="#fffaf0" stroke="#e2c98f" stroke-width="1.5"/>
+<text x="454" y="164" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start">Built-in device simulator</text>
+<text x="454" y="184" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">mock mode for demos + tests</text>
+<text x="454" y="201" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">mirrors the firmware rules</text>
+<text x="454" y="218" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start">data flagged "sim": true</text>
+<polyline points="660,195 705,195 705,340 750,340" fill="none" stroke="#6b7280" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-6b7280)" marker-start="url(#arrow-6b7280-start)"/>
+<text x="550" y="270" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#6b7280" font-weight="bold" text-anchor="middle">same payloads, in-process</text>
+<text x="550" y="286" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#6b7280" font-weight="bold" text-anchor="middle">(no broker involved)</text>
+</svg>

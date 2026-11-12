@@ -1,0 +1,13 @@
+{
+  "active": "v20261111-151354",
+  "versions": [
+    {
+      "version": "v20261111-151354",
+      "created_at": "2026-11-11T15:13:55.082346+00:00",
+      "algorithm": "xgboost",
+      "test_mae_mm": 3.6853406107254454,
+      "test_f1": 0.8124156545209178,
+      "fast_mode": false
+    }
+  ]
+}

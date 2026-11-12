@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1290 560" width="1290" height="560" role="img" aria-label="Power distribution architecture">
+<rect width="1290" height="560" fill="#ffffff"/>
+<text x="36" y="42" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="20" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Power distribution architecture</text>
+<text x="36" y="64" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >Pump and valves take their current straight from the fused 12 V rail; the controller and sensors run from a separately regulated 5 V rail.</text>
+<rect x="40" y="120" width="190" height="84" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="52" y="142" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >12 V DC supply</text>
+<text x="52" y="159" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >≥ 5 A (60 W)</text>
+<rect x="290" y="120" width="130" height="84" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="302" y="142" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Fuse F1</text>
+<text x="302" y="159" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >5 A</text>
+<polyline points="230,162 290,162" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="420,162 500,162" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="500" cy="162" r="5" fill="#c0392b"/>
+<text x="432" y="150" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#c0392b" font-weight="bold" text-anchor="start" >12 V rail</text>
+<polyline points="500,162 500,110 560,110" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="560" y="76" width="250" height="68" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="572" y="98" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >C1 1000 µF + pump driver Q1</text>
+<text x="572" y="115" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >pump ≤ 3 A</text>
+<polyline points="500,162 560,162" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="560" y="154" width="250" height="68" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="572" y="176" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Valve drivers Q2, Q3</text>
+<text x="572" y="193" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >≈ 0.3–0.6 A per valve</text>
+<polyline points="810,110 880,110" fill="none" stroke="#1b1d1f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="880" y="76" width="300" height="68" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="892" y="98" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >12 V water pump</text>
+<text x="892" y="115" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >+ flyback diode 1N5822</text>
+<polyline points="810,188 880,188" fill="none" stroke="#1b1d1f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="880" y="154" width="300" height="68" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="892" y="176" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Solenoid valves 1 and 2</text>
+<text x="892" y="193" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >+ flyback diodes 1N4007</text>
+<text x="560" y="246" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#c0392b" font-weight="bold" text-anchor="start" >POWER SECTION – high, pulsed current</text>
+<polyline points="500,162 500,344 560,344" fill="none" stroke="#c0392b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="560" y="304" width="250" height="80" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="572" y="326" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Buck converter LM2596</text>
+<text x="572" y="343" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >12 V → 5.0 V, ≥ 2 A; C2 470 µF out</text>
+<polyline points="810,344 850,344" fill="none" stroke="#d9822b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="850" cy="344" r="5" fill="#d9822b"/>
+<polyline points="850,344 850,317 880,317" fill="none" stroke="#d9822b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="850,344 850,379 880,379" fill="none" stroke="#d9822b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="812" y="300" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#d9822b" font-weight="bold" text-anchor="start" >5 V rail</text>
+<rect x="880" y="290" width="300" height="54" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="892" y="312" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >ESP32 DevKit V1 (VIN)</text>
+<text x="892" y="329" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >≈ 80 mA idle, 250 mA Wi-Fi peaks</text>
+<rect x="880" y="352" width="300" height="54" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="892" y="374" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >YF-S201 + ultrasonic sensor</text>
+<text x="892" y="391" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >≈ 15 mA + 30 mA</text>
+<polyline points="1180,317 1210,317 1210,474 1180,474" fill="none" stroke="#b0338a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1220" y="400" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#b0338a" font-weight="bold" text-anchor="start" >3.3 V</text>
+<rect x="880" y="440" width="300" height="68" rx="8" fill="#f5f6f4" stroke="#c9cdd2" stroke-width="1.4"/>
+<text x="892" y="462" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Soil probe, DHT22, BH1750, rain board</text>
+<text x="892" y="479" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#5a5f66" font-weight="normal" text-anchor="start" >3.3 V from the ESP32 regulator, ≈ 15 mA in total</text>
+<text x="560" y="408" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#d9822b" font-weight="bold" text-anchor="start" >LOGIC SECTION – clean, regulated supply</text>
+<rect x="40" y="300" width="430" height="208" rx="8" fill="#fffaf0" stroke="#e2c98f" stroke-width="1.4"/>
+<text x="56" y="326" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14" fill="#1b1d1f" font-weight="bold" text-anchor="start" >Grounding and alternatives</text>
+<text x="56" y="350" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >• One common ground: supply (–), buck GND, ESP32 GND and</text>
+<text x="56" y="369" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >  the MOSFET sources meet at a single star point.</text>
+<text x="56" y="388" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >• Option B – fully independent supplies: power the ESP32</text>
+<text x="56" y="407" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >  from a USB 5 V adapter and the pump / valves from the</text>
+<text x="56" y="426" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >  12 V supply. Join the two grounds once (MOSFET drivers),</text>
+<text x="56" y="445" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >  or use an opto-isolated relay module and keep them</text>
+<text x="56" y="464" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >  separate (set PUMP_ACTIVE_HIGH false for active-LOW boards).</text>
+<text x="56" y="483" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#1b1d1f" font-weight="normal" text-anchor="start" >• Never power the pump from the ESP32 5 V / 3.3 V pins.</text>
+</svg>

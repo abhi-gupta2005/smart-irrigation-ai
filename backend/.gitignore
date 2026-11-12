@@ -1,0 +1,9 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+# Uploaded crop images of a local installation. The leading slash matters: without it the
+# Python package app/services/storage/ would be ignored as well.
+/storage/
+__pycache__/
+.pytest_cache/

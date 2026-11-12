@@ -1,0 +1,44 @@
+{
+  "model_version": "v20261111-151354",
+  "algorithm": "xgboost",
+  "dataset": {
+    "field_seasons": 150,
+    "seed": 2027,
+    "rows": 21220,
+    "kind": "FAO-56 water-balance simulation (not field-measured)"
+  },
+  "results": {
+    "model": {
+      "mae_mm": 3.4461963686498125,
+      "rmse_mm": 14.634137789054538,
+      "r2": 0.7424030670069068,
+      "mae_on_irrigation_days_mm": 13.642068651841843,
+      "mean_bias_mm": -0.8201710973015155,
+      "season_volume_ratio": 0.9183389662421175,
+      "precision": 0.8618343195266273,
+      "recall": 0.7696169088507265,
+      "f1": 0.8131193300767621,
+      "accuracy": 0.936899151743638,
+      "true_positives": 2913,
+      "false_positives": 467,
+      "false_negatives": 872,
+      "true_negatives": 16968
+    },
+    "et_baseline": {
+      "mae_mm": 3.7734000118563147,
+      "rmse_mm": 14.769434723597904,
+      "r2": 0.7376179290286011,
+      "mae_on_irrigation_days_mm": 12.145131922144218,
+      "mean_bias_mm": 0.4469983845802243,
+      "season_volume_ratio": 1.0445057748231104,
+      "precision": 0.7854251012145749,
+      "recall": 0.8200792602377807,
+      "f1": 0.802378182758175,
+      "accuracy": 0.9279453345900094,
+      "true_positives": 3104,
+      "false_positives": 848,
+      "false_negatives": 681,
+      "true_negatives": 16587
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Optional: only needed to TRAIN or RUN the crop-identification CNN.
+# CPU-only wheels (smaller):  pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+torchvision>=0.19

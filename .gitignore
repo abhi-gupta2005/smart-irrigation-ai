@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Local configuration and secrets - never commit these
+.env
+.env.local
+backend/.env
+deployment/.env
+frontend/.env.local
+firmware/include/secrets.h
+mqtt/certs/
+mqtt/config/passwd
+
+# Local data
+*.db
+*.db-wal
+*.db-shm
+backend/storage/
+ai_engine/data/crop_images/*/
+ai_engine/data/field_log.csv
+e2e-output/
+
+# PlatformIO
+firmware/.pio/
+
+# Folder created while the project was delivered (zip backup) - not part of the project
+/_transfer/

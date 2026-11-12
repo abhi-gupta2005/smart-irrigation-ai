@@ -1,0 +1,325 @@
+erDiagram
+    crops {
+        varchar name UK
+        varchar category
+        float kc_ini
+        float kc_mid
+        float kc_end
+        int stage_days_initial
+        int stage_days_development
+        int stage_days_mid
+        int stage_days_late
+        float root_depth_max_m
+        float depletion_fraction
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    users {
+        varchar email UK
+        varchar full_name
+        varchar phone
+        varchar password_hash
+        varchar auth_provider
+        varchar external_id UK
+        bool is_active
+        bool is_verified
+        timestamptz last_login_at
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    auth_tokens {
+        uuid user_id FK
+        varchar purpose
+        varchar token_hash UK
+        timestamptz created_at
+        timestamptz expires_at
+        timestamptz used_at
+        uuid id PK
+    }
+    farms {
+        uuid owner_id FK
+        varchar name
+        text description
+        varchar location_name
+        float latitude
+        float longitude
+        float elevation_m
+        float area_ha
+        varchar timezone
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    user_sessions {
+        uuid user_id FK
+        varchar token_hash UK
+        varchar user_agent
+        timestamptz created_at
+        timestamptz expires_at
+        timestamptz revoked_at
+        uuid id PK
+    }
+    user_settings {
+        uuid user_id FK,UK
+        varchar timezone
+        bool email_notifications
+        jsonb notification_prefs
+        double high_temperature_c
+        int dashboard_refresh_s
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    fields {
+        uuid farm_id FK
+        varchar name
+        float area_m2
+        varchar soil_type
+        text notes
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    weather_records {
+        uuid farm_id FK
+        timestamptz fetched_at
+        varchar source
+        float temperature_c
+        float humidity_pct
+        float wind_speed_ms
+        float precipitation_mm
+        int weather_code
+        float rain_probability_24h_pct
+        float rain_forecast_24h_mm
+        float et0_today_mm
+        jsonb daily
+        jsonb hourly
+        uuid id PK
+    }
+    crop_images {
+        uuid owner_id FK
+        uuid farm_id FK
+        uuid field_id FK
+        varchar storage_provider
+        varchar storage_path
+        varchar original_filename
+        varchar content_type
+        int size_bytes
+        int width
+        int height
+        varchar captured_via
+        timestamptz created_at
+        uuid id PK
+    }
+    crop_records {
+        uuid field_id FK
+        uuid crop_id FK
+        date planting_date
+        varchar growth_stage
+        date expected_harvest_date
+        bool is_active
+        text notes
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    ai_analyses {
+        uuid image_id FK
+        uuid owner_id FK
+        varchar status
+        varchar overall_health
+        jsonb image_quality
+        jsonb crop_identification
+        jsonb health_report
+        jsonb model_versions
+        text error
+        timestamptz created_at
+        timestamptz started_at
+        timestamptz completed_at
+        uuid id PK
+    }
+    zones {
+        uuid field_id FK
+        uuid crop_record_id FK
+        varchar name
+        float area_m2
+        varchar irrigation_mode
+        float moisture_min_pct
+        float moisture_target_pct
+        int max_duration_s
+        float max_litres_per_event
+        float max_daily_litres
+        float min_tank_level_pct
+        int min_interval_minutes
+        float rain_defer_probability_pct
+        float rain_defer_mm
+        float flow_rate_lpm
+        float application_efficiency
+        int valve_index
+        float baseline_daily_litres
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    devices {
+        uuid owner_id FK
+        uuid zone_id FK
+        varchar device_uid UK
+        varchar name
+        varchar secret_hash
+        varchar firmware_version
+        varchar status
+        varchar operating_mode
+        timestamptz last_seen_at
+        varchar ip_address
+        int rssi
+        int uptime_s
+        jsonb sensor_health
+        bool pump_on
+        bool estop_active
+        bool is_simulated
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    irrigation_schedules {
+        uuid zone_id FK
+        varchar name
+        jsonb days_of_week
+        int start_minute
+        int duration_s
+        bool enabled
+        timestamptz last_run_at
+        uuid id PK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    ml_predictions {
+        uuid zone_id FK
+        uuid owner_id FK
+        varchar model_name
+        varchar model_version
+        jsonb features
+        bool irrigation_required
+        float water_mm
+        float water_litres
+        int duration_s
+        float interval_low_litres
+        float interval_high_litres
+        varchar confidence
+        float baseline_litres
+        timestamptz window_start
+        timestamptz window_end
+        jsonb explanation
+        jsonb forecast
+        jsonb data_quality
+        timestamptz created_at
+        uuid id PK
+    }
+    device_commands {
+        uuid device_id FK
+        uuid zone_id FK
+        uuid issued_by_user_id FK
+        varchar issued_by
+        varchar command_type
+        jsonb payload
+        varchar status
+        timestamptz issued_at
+        timestamptz expires_at
+        timestamptz sent_at
+        timestamptz acked_at
+        timestamptz completed_at
+        varchar reason
+        jsonb result
+        uuid id PK
+    }
+    notifications {
+        uuid user_id FK
+        uuid farm_id FK
+        uuid zone_id FK
+        uuid device_id FK
+        varchar type
+        varchar severity
+        varchar title
+        text message
+        jsonb data
+        bool is_read
+        timestamptz emailed_at
+        timestamptz created_at
+        uuid id PK
+    }
+    sensor_readings {
+        uuid device_id FK
+        uuid zone_id FK
+        timestamptz recorded_at
+        timestamptz received_at
+        int seq
+        float soil_moisture_pct
+        float temperature_c
+        float humidity_pct
+        float light_lux
+        bool rain_detected
+        float rain_level_pct
+        float flow_lpm
+        float total_litres
+        float tank_level_pct
+        bool pump_on
+        bool valve_open
+        bool is_buffered
+        bool is_simulated
+        uuid id PK
+    }
+    irrigation_events {
+        uuid zone_id FK
+        uuid device_id FK
+        uuid command_id FK
+        uuid prediction_id FK
+        varchar trigger
+        varchar status
+        timestamptz requested_at
+        timestamptz started_at
+        timestamptz ended_at
+        int planned_duration_s
+        float planned_litres
+        int actual_duration_s
+        float actual_litres
+        varchar stop_reason
+        jsonb decision
+        bool is_simulated
+        uuid id PK
+    }
+    users ||--o{ auth_tokens : "user_id"
+    users ||--o{ farms : "owner_id"
+    users ||--o{ user_sessions : "user_id"
+    users ||--o| user_settings : "user_id"
+    farms ||--o{ fields : "farm_id"
+    farms ||--o{ weather_records : "farm_id"
+    farms ||--o{ crop_images : "farm_id"
+    fields ||--o{ crop_images : "field_id"
+    users ||--o{ crop_images : "owner_id"
+    crops ||--o{ crop_records : "crop_id"
+    fields ||--o{ crop_records : "field_id"
+    crop_images ||--o{ ai_analyses : "image_id"
+    users ||--o{ ai_analyses : "owner_id"
+    crop_records |o--o{ zones : "crop_record_id"
+    fields ||--o{ zones : "field_id"
+    users ||--o{ devices : "owner_id"
+    zones |o--o{ devices : "zone_id"
+    zones ||--o{ irrigation_schedules : "zone_id"
+    users ||--o{ ml_predictions : "owner_id"
+    zones ||--o{ ml_predictions : "zone_id"
+    devices ||--o{ device_commands : "device_id"
+    users |o--o{ device_commands : "issued_by_user_id"
+    zones |o--o{ device_commands : "zone_id"
+    devices |o--o{ notifications : "device_id"
+    farms |o--o{ notifications : "farm_id"
+    users ||--o{ notifications : "user_id"
+    zones |o--o{ notifications : "zone_id"
+    devices ||--o{ sensor_readings : "device_id"
+    zones |o--o{ sensor_readings : "zone_id"
+    device_commands |o--o{ irrigation_events : "command_id"
+    devices |o--o{ irrigation_events : "device_id"
+    ml_predictions |o--o{ irrigation_events : "prediction_id"
+    zones ||--o{ irrigation_events : "zone_id"

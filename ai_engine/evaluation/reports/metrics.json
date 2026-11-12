@@ -1,0 +1,386 @@
+{
+  "version": "v20261111-151354",
+  "created_at": "2026-11-11T15:13:55.082346+00:00",
+  "algorithm": "xgboost",
+  "results": {
+    "random_forest": {
+      "params": {
+        "n_estimators": 150,
+        "min_samples_leaf": 5,
+        "max_features": 0.7
+      },
+      "fit_seconds": 57.7,
+      "probability_threshold": 0.6,
+      "validation": {
+        "mae_mm": 3.221356923637,
+        "rmse_mm": 14.074841865581444,
+        "r2": 0.709017229640563,
+        "mae_on_irrigation_days_mm": 15.468689309820805,
+        "mean_bias_mm": -1.3007055449179228,
+        "season_volume_ratio": 0.8580337949273293,
+        "precision": 0.8849710982658959,
+        "recall": 0.7371208473760231,
+        "f1": 0.804307853953244,
+        "accuracy": 0.9413616686343959,
+        "true_positives": 1531,
+        "false_positives": 199,
+        "false_negatives": 546,
+        "true_negatives": 10429
+      },
+      "test": {
+        "mae_mm": 3.649034509804717,
+        "rmse_mm": 15.711868225786791,
+        "r2": 0.6096913602852025,
+        "mae_on_irrigation_days_mm": 15.28853089445458,
+        "mean_bias_mm": -1.5047717855552134,
+        "season_volume_ratio": 0.8383032218486273,
+        "precision": 0.8940568475452196,
+        "recall": 0.7311918850380389,
+        "f1": 0.8044640781213671,
+        "accuracy": 0.9336227308602999,
+        "true_positives": 1730,
+        "false_positives": 205,
+        "false_negatives": 636,
+        "true_negatives": 10099
+      }
+    },
+    "xgboost": {
+      "params": {
+        "n_estimators": 800,
+        "max_depth": 5,
+        "learning_rate": 0.05
+      },
+      "fit_seconds": 5.1,
+      "probability_threshold": 0.55,
+      "validation": {
+        "mae_mm": 3.0965982051970973,
+        "rmse_mm": 13.632718927990105,
+        "r2": 0.7270109748998743,
+        "mae_on_irrigation_days_mm": 13.905395226751775,
+        "mean_bias_mm": -0.9715862488069199,
+        "season_volume_ratio": 0.8939556972115362,
+        "precision": 0.8711590296495957,
+        "recall": 0.7780452575830524,
+        "f1": 0.8219735503560529,
+        "accuracy": 0.9449035812672176,
+        "true_positives": 1616,
+        "false_positives": 239,
+        "false_negatives": 461,
+        "true_negatives": 10389
+      },
+      "test": {
+        "mae_mm": 3.6853406107254454,
+        "rmse_mm": 15.975996460542062,
+        "r2": 0.5964582993490517,
+        "mae_on_irrigation_days_mm": 14.641855470692818,
+        "mean_bias_mm": -1.2550130060146245,
+        "season_volume_ratio": 0.8651413047754887,
+        "precision": 0.8682692307692308,
+        "recall": 0.7633136094674556,
+        "f1": 0.8124156545209178,
+        "accuracy": 0.9341752170481452,
+        "true_positives": 1806,
+        "false_positives": 274,
+        "false_negatives": 560,
+        "true_negatives": 10030
+      }
+    },
+    "gradient_boosting": {
+      "params": {
+        "n_estimators": 150,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "fit_seconds": 74.3,
+      "probability_threshold": 0.55,
+      "validation": {
+        "mae_mm": 3.25430566511195,
+        "rmse_mm": 14.300640169961548,
+        "r2": 0.6996060481147802,
+        "mae_on_irrigation_days_mm": 14.131218156887401,
+        "mean_bias_mm": -0.8451487627036617,
+        "season_volume_ratio": 0.9077557845188758,
+        "precision": 0.8648357565966612,
+        "recall": 0.7732306210881078,
+        "f1": 0.8164717844433147,
+        "accuracy": 0.9431719795356159,
+        "true_positives": 1606,
+        "false_positives": 251,
+        "false_negatives": 471,
+        "true_negatives": 10377
+      },
+      "test": {
+        "mae_mm": 3.596122197258691,
+        "rmse_mm": 15.532114182891881,
+        "r2": 0.6185710452943098,
+        "mae_on_irrigation_days_mm": 13.906589648650609,
+        "mean_bias_mm": -0.9947010404446638,
+        "season_volume_ratio": 0.8931133910087398,
+        "precision": 0.8724735322425409,
+        "recall": 0.7662721893491125,
+        "f1": 0.8159315931593161,
+        "accuracy": 0.935438042620363,
+        "true_positives": 1813,
+        "false_positives": 265,
+        "false_negatives": 553,
+        "true_negatives": 10039
+      }
+    },
+    "et_baseline": {
+      "params": {
+        "method": "FAO-56 Kc x ET0 water balance, refill at RAW"
+      },
+      "validation": {
+        "mae_mm": 3.610581092863159,
+        "rmse_mm": 14.74561714344574,
+        "r2": 0.6806211642738796,
+        "mae_on_irrigation_days_mm": 12.88091864415682,
+        "mean_bias_mm": 0.25072156652899213,
+        "season_volume_ratio": 1.027365139995803,
+        "precision": 0.7864852182074143,
+        "recall": 0.8069330765527203,
+        "f1": 0.7965779467680607,
+        "accuracy": 0.932624950806769,
+        "true_positives": 1676,
+        "false_positives": 455,
+        "false_negatives": 401,
+        "true_negatives": 10173
+      },
+      "test": {
+        "mae_mm": 3.968837402610338,
+        "rmse_mm": 16.186588723950972,
+        "r2": 0.5857493745107369,
+        "mae_on_irrigation_days_mm": 11.619581232560584,
+        "mean_bias_mm": 0.5073636533819458,
+        "season_volume_ratio": 1.054519275873252,
+        "precision": 0.795417348608838,
+        "recall": 0.8216398985629755,
+        "f1": 0.8083160083160082,
+        "accuracy": 0.9272296764009471,
+        "true_positives": 1944,
+        "false_positives": 500,
+        "false_negatives": 422,
+        "true_negatives": 9804
+      },
+      "fit_seconds": 0.0
+    },
+    "no_irrigation_reference": {
+      "params": {
+        "method": "always predict 0 mm (sanity reference)"
+      },
+      "validation": {
+        "mae_mm": 9.162078709169618,
+        "rmse_mm": 27.654005892399944,
+        "r2": -0.12330147242078726,
+        "mae_on_irrigation_days_mm": 56.04439576311988,
+        "mean_bias_mm": -9.162078709169618,
+        "season_volume_ratio": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.8365210547028729,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 2077,
+        "true_negatives": 10628
+      },
+      "test": {
+        "mae_mm": 9.306133385951064,
+        "rmse_mm": 26.815762712295673,
+        "r2": -0.13692761846973656,
+        "mae_on_irrigation_days_mm": 49.834619611158075,
+        "mean_bias_mm": -9.306133385951064,
+        "season_volume_ratio": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.8132596685082873,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 2366,
+        "true_negatives": 10304
+      },
+      "fit_seconds": 0.0
+    }
+  },
+  "interval": {
+    "nominal_coverage": 0.8,
+    "test_coverage_on_irrigation_days": 0.7071005917159763,
+    "mean_width_on_irrigation_days_mm": 10.077315279234789
+  },
+  "permutation_importance": [
+    {
+      "feature": "depletion_excess_mm",
+      "mae_increase_mm": 5.311064501776696
+    },
+    {
+      "feature": "raw_mm",
+      "mae_increase_mm": 1.8419484620369813
+    },
+    {
+      "feature": "depletion_mm",
+      "mae_increase_mm": 1.0248798927762781
+    },
+    {
+      "feature": "baseline_need_mm",
+      "mae_increase_mm": 0.9146758389557735
+    },
+    {
+      "feature": "last_irrigation_mm",
+      "mae_increase_mm": 0.5237716845024961
+    },
+    {
+      "feature": "taw_mm",
+      "mae_increase_mm": 0.5051617976559539
+    },
+    {
+      "feature": "days_since_irrigation",
+      "mae_increase_mm": 0.4726291681639359
+    },
+    {
+      "feature": "root_depth_m",
+      "mae_increase_mm": 0.27743132983313706
+    },
+    {
+      "feature": "water_applied_7d_mm",
+      "mae_increase_mm": 0.145162835005655
+    },
+    {
+      "feature": "rain_last_72h_mm",
+      "mae_increase_mm": 0.14377430456161555
+    },
+    {
+      "feature": "effective_forecast_rain_mm",
+      "mae_increase_mm": 0.10504671650674628
+    },
+    {
+      "feature": "rain_last_24h_mm",
+      "mae_increase_mm": 0.08110997267935065
+    },
+    {
+      "feature": "kc",
+      "mae_increase_mm": 0.049996436139212896
+    },
+    {
+      "feature": "depletion_frac",
+      "mae_increase_mm": 0.047460574355655684
+    },
+    {
+      "feature": "humidity_pct",
+      "mae_increase_mm": 0.04403046457290675
+    },
+    {
+      "feature": "solar_mj",
+      "mae_increase_mm": 0.04159667434904316
+    },
+    {
+      "feature": "etc_est_mm",
+      "mae_increase_mm": 0.015853849781884755
+    },
+    {
+      "feature": "n_missing",
+      "mae_increase_mm": 0.014550341928270575
+    },
+    {
+      "feature": "forecast_rain_24h_mm",
+      "mae_increase_mm": 0.012187410469055582
+    },
+    {
+      "feature": "tmin_c",
+      "mae_increase_mm": 0.011132581444847004
+    },
+    {
+      "feature": "vpd_kpa",
+      "mae_increase_mm": 0.0042696235847475466
+    },
+    {
+      "feature": "forecast_rain_prob_pct",
+      "mae_increase_mm": 0.002025942002403062
+    },
+    {
+      "feature": "day_of_year",
+      "mae_increase_mm": -0.0006192006291279029
+    },
+    {
+      "feature": "fc_pct",
+      "mae_increase_mm": -0.0013211974281728267
+    },
+    {
+      "feature": "forecast_et0_mm",
+      "mae_increase_mm": -0.01032967544873505
+    },
+    {
+      "feature": "latitude",
+      "mae_increase_mm": -0.01986953699429783
+    },
+    {
+      "feature": "growth_stage_idx",
+      "mae_increase_mm": -0.023093268814086354
+    },
+    {
+      "feature": "soil_type",
+      "mae_increase_mm": -0.027678245253032713
+    },
+    {
+      "feature": "doy_cos",
+      "mae_increase_mm": -0.030976471289528185
+    },
+    {
+      "feature": "wp_pct",
+      "mae_increase_mm": -0.034356625223159444
+    },
+    {
+      "feature": "temperature_c",
+      "mae_increase_mm": -0.03443387519942339
+    },
+    {
+      "feature": "days_after_planting",
+      "mae_increase_mm": -0.0361723254744204
+    },
+    {
+      "feature": "soil_moisture_pct",
+      "mae_increase_mm": -0.056397966559727696
+    },
+    {
+      "feature": "doy_sin",
+      "mae_increase_mm": -0.057888179990979914
+    },
+    {
+      "feature": "et0_hargreaves_mm",
+      "mae_increase_mm": -0.061379846618440016
+    },
+    {
+      "feature": "tmax_c",
+      "mae_increase_mm": -0.065028312208387
+    },
+    {
+      "feature": "wind_ms",
+      "mae_increase_mm": -0.07308823343276938
+    },
+    {
+      "feature": "crop",
+      "mae_increase_mm": -0.08211982739236579
+    }
+  ],
+  "dataset": {
+    "source": "water_training.csv (existing file)",
+    "kind": "FAO-56 water-balance simulation (not field-measured)",
+    "generator_version": "1.0",
+    "rows_simulated": 84685,
+    "field_seasons": 600,
+    "rows_logged_field_data": 0,
+    "train_rows": 59310,
+    "validation_rows": 12705,
+    "test_rows": 12670,
+    "share_irrigation_days": 0.1874121745291374,
+    "mean_need_on_irrigation_days_mm": 52.234551067985635
+  },
+  "libraries": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "fast_mode": false
+}
