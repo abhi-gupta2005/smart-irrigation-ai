@@ -26,13 +26,23 @@ function Assert-ExitCode([string]$What) {
     if ($LASTEXITCODE -ne 0) { Fail "$What failed (exit code $LASTEXITCODE). Scroll up for the reason." }
 }
 
-# After winget installs something, this window still has the old PATH. Re-read it.
+# Programs installed a moment ago (Node.js by setup, for example) are not on the PATH of a
+# window that was already open. Add what Windows has registered since, without dropping
+# anything this window already has.
 function Update-SessionPath {
     if (-not $IsWin) { return }
-    $machine = [Environment]::GetEnvironmentVariable("Path", "Machine")
-    $user = [Environment]::GetEnvironmentVariable("Path", "User")
-    $env:Path = (@($machine, $user) | Where-Object { $_ }) -join ";"
+    $entries = @($env:Path -split ";" | Where-Object { $_ })
+    $registered = @([Environment]::GetEnvironmentVariable("Path", "Machine"), [Environment]::GetEnvironmentVariable("Path", "User")) -join ";"
+    foreach ($entry in ($registered -split ";")) {
+        if ($entry -and ($entries -notcontains $entry)) { $entries += $entry }
+    }
+    if ($env:ProgramFiles) {
+        $node = Join-Path $env:ProgramFiles "nodejs"
+        if ((Test-Path $node) -and ($entries -notcontains $node) -and ($entries -notcontains ($node + "\"))) { $entries += $node }
+    }
+    $env:Path = $entries -join ";"
 }
+Update-SessionPath
 function Add-ToPath([string]$Dir) {
     if ($Dir -and (Test-Path $Dir) -and (($env:Path -split [IO.Path]::PathSeparator) -notcontains $Dir)) {
         $env:Path = $Dir + [IO.Path]::PathSeparator + $env:Path

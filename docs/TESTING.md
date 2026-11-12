@@ -124,7 +124,7 @@ These are the gaps. Each is also flagged where it matters in the code or documen
 | **Docker images** | No Docker daemon | `docker compose config` passes; the commands the images run were exercised directly, the images themselves were not built |
 | **The scripts on Windows itself** | No Windows machine | The PowerShell logic ran under PowerShell 7 on Linux. Not exercised: Windows PowerShell 5.1, the `.bat` launchers, installing Python / Node.js / Git / GitHub CLI through winget, separate server windows, the desktop shortcut |
 | **`push_to_github.bat` against the real GitHub** | The first publication was made directly with Git, not with this script | The script's Git steps were tested against a local repository and a stand-in for the `gh` tool; its `gh` sign-in and the winget installs have never run |
-| **The one-line installer beyond the download, on Windows** | No Windows machine | From the real link only download and unpack were observed; setup and start were tested from an identical local archive on Linux |
+| **The corrected start step on Windows** | Reported by the owner, fixed afterwards | On 12 November 2026 the owner ran the one-line installer on a Windows PC (Windows PowerShell 5.1). Download, setup, package installation and the build completed. The web-app window then failed with "npm.cmd is not recognized", because Node.js had just been installed and the already-open window did not have it on its PATH. The start scripts now re-read the PATH first. That fix has not been re-run on Windows yet; starting from a newly opened window (desktop shortcut or `start.bat`) avoids the problem either way |
 | **The application on Windows, macOS, Safari, Firefox** | Tested on Linux with Chromium | Standard libraries are used throughout, but browser- or OS-specific issues are possible |
 | **Camera capture** | Headless test browser has no camera | The upload path is tested; `getUserMedia` capture is not |
 | **Water model on real field data** | None exists | All ML metrics come from simulation |
@@ -155,6 +155,9 @@ A sample of what the tests caught during development:
   is now anchored, and the publish script refuses to commit when a rule hides source code.
 - The publish script crashed when Git had no user name configured (an empty command output
   is `null` in PowerShell); fixed and covered by the stand-in test.
+- First run on a real Windows PC: after setup had installed Node.js, the web-app window could
+  not find `npm.cmd`, because a window that is already open keeps its old PATH. `start.ps1`,
+  `run-server.ps1`, `setup.ps1` and `install.ps1` now add what Windows has registered since.
 
 ## How to repeat the tests
 

@@ -15,6 +15,24 @@ $IsWin = ($env:OS -eq "Windows_NT")
 $Root = (Resolve-Path (Join-Path $PSScriptRoot (Join-Path ".." ".."))).Path
 function Combine { return [System.IO.Path]::Combine([string[]]$args) }
 
+# Programs installed a moment ago (Node.js by setup, for example) are not on the PATH of a
+# window that was already open. Add what Windows has registered since, without dropping
+# anything this window already has.
+function Update-SessionPath {
+    if (-not $IsWin) { return }
+    $entries = @($env:Path -split ";" | Where-Object { $_ })
+    $registered = @([Environment]::GetEnvironmentVariable("Path", "Machine"), [Environment]::GetEnvironmentVariable("Path", "User")) -join ";"
+    foreach ($entry in ($registered -split ";")) {
+        if ($entry -and ($entries -notcontains $entry)) { $entries += $entry }
+    }
+    if ($env:ProgramFiles) {
+        $node = Join-Path $env:ProgramFiles "nodejs"
+        if ((Test-Path $node) -and ($entries -notcontains $node) -and ($entries -notcontains ($node + "\"))) { $entries += $node }
+    }
+    $env:Path = $entries -join ";"
+}
+Update-SessionPath
+
 $Py = Combine $Root ".venv" "bin" "python"
 if ($IsWin) { $Py = Combine $Root ".venv" "Scripts" "python.exe" }
 if (-not (Test-Path $Py)) {

@@ -107,6 +107,16 @@ function Install-SmartIrrigation {
         Write-Host "[3/3] Installed. Start it with start.bat in $Target" -ForegroundColor Green
         return
     }
+    # Setup may just have installed Python or Node.js; this window's PATH does not know them yet.
+    # (start.ps1 refreshes it as well - this keeps the window usable for you afterwards.)
+    if ($IsWin) {
+        $entries = @($env:Path -split ";" | Where-Object { $_ })
+        $registered = @([Environment]::GetEnvironmentVariable("Path", "Machine"), [Environment]::GetEnvironmentVariable("Path", "User")) -join ";"
+        foreach ($entry in ($registered -split ";")) {
+            if ($entry -and ($entries -notcontains $entry)) { $entries += $entry }
+        }
+        $env:Path = $entries -join ";"
+    }
     Write-Host "[3/3] Starting the application ..." -ForegroundColor Green
     & $PsExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Scripts "start.ps1")
     if ($LASTEXITCODE -ne 0) { throw "The application did not start. Look at the two server windows for the error." }

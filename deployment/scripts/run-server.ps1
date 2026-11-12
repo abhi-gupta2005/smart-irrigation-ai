@@ -11,6 +11,24 @@ $IsWin = ($env:OS -eq "Windows_NT")
 $Root = (Resolve-Path (Join-Path $PSScriptRoot (Join-Path ".." ".."))).Path
 function Combine { return [System.IO.Path]::Combine([string[]]$args) }
 
+# Programs installed a moment ago (Node.js by setup, for example) are not on the PATH of a
+# window that was already open. Add what Windows has registered since, without dropping
+# anything this window already has.
+function Update-SessionPath {
+    if (-not $IsWin) { return }
+    $entries = @($env:Path -split ";" | Where-Object { $_ })
+    $registered = @([Environment]::GetEnvironmentVariable("Path", "Machine"), [Environment]::GetEnvironmentVariable("Path", "User")) -join ";"
+    foreach ($entry in ($registered -split ";")) {
+        if ($entry -and ($entries -notcontains $entry)) { $entries += $entry }
+    }
+    if ($env:ProgramFiles) {
+        $node = Join-Path $env:ProgramFiles "nodejs"
+        if ((Test-Path $node) -and ($entries -notcontains $node) -and ($entries -notcontains ($node + "\"))) { $entries += $node }
+    }
+    $env:Path = $entries -join ";"
+}
+Update-SessionPath
+
 try { $Host.UI.RawUI.WindowTitle = "Smart Irrigation - $Target (close this window to stop it)" } catch { }
 
 if ($Target -eq "backend") {
@@ -23,6 +41,12 @@ if ($Target -eq "backend") {
 } else {
     $Npm = "npm"
     if ($IsWin) { $Npm = "npm.cmd" }
+    if (-not (Get-Command $Npm -ErrorAction SilentlyContinue)) {
+        Write-Host "Node.js (npm) was not found on this computer." -ForegroundColor Red
+        Write-Host "Run setup.bat again (it installs Node.js), or install the LTS version from https://nodejs.org/ ."
+        Write-Host "Then close this window and double-click start.bat."
+        exit 1
+    }
     $script = "start"
     if ($Dev) { $script = "dev" }
     Set-Location (Combine $Root "frontend")
