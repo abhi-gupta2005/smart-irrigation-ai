@@ -115,8 +115,9 @@ scripts, and a final run of every suite on a freshly installed copy of the proje
 
 Added on request: a one-line installer (`install.ps1`), setup that installs Python and Node.js
 when they are missing, and a one-click publication to GitHub (`push_to_github.bat`). They were
-rehearsed with PowerShell 7 on Linux against local stand-ins; they have not been run on Windows
-or against the real GitHub account (`docs/TESTING.md`).
+rehearsed with PowerShell 7 on Linux against local stand-ins and have not been run on Windows.
+The repository was published on 12 November 2026 at
+<https://github.com/abhi-gupta2005/smart-irrigation-ai> (`docs/TESTING.md`).
 
 ## What you still need to do for a hardware demonstration
 

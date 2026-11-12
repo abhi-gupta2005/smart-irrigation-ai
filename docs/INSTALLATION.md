@@ -99,7 +99,9 @@ weather) → Add field → Add crop → Add zone → *Devices* → Register devi
 
 ## Publishing the project to your GitHub account
 
-Double-click `push_to_github.bat` in the project folder. The script
+The project was first published to <https://github.com/abhi-gupta2005/smart-irrigation-ai> on
+12 November 2026, and `D:\SMART_IRRIGATION_AI` is a Git working copy of it. To publish later
+changes, double-click `push_to_github.bat` in the project folder. The script
 
 1. installs Git and the GitHub command-line tool (`gh`) with winget if they are missing;
 2. signs you in: `gh` prints a one-time code and opens github.com, where you paste the code
@@ -107,8 +109,8 @@ Double-click `push_to_github.bat` in the project folder. The script
 3. turns the folder into a Git repository and commits it. If Git does not know your name and
    e-mail address yet, it uses your GitHub name and GitHub's private `noreply` address, so no
    personal e-mail address is published;
-4. asks whether the repository should be public (needed for the one-line installer) or
-   private, creates `abhi-gupta2005/smart-irrigation-ai`, and pushes.
+4. pushes to `abhi-gupta2005/smart-irrigation-ai`. If that repository did not exist it would
+   first ask whether to create it as public (needed for the one-line installer) or private.
 
 Run it again to publish later changes. To use another repository name:
 `powershell -ExecutionPolicy Bypass -File deployment\scripts\push-to-github.ps1 -Repo my-name`

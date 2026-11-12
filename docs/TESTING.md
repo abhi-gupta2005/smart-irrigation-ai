@@ -23,6 +23,8 @@ no Windows machine, no Docker daemon, restricted internet access.
 | Clean installation (PowerShell 7 on Linux) | fresh copy in a folder with spaces in its name → `setup.ps1` → `run-tests.ps1` → `start.ps1` → browser test | **passed** (100 + 25 tests, 14 of 14 browser steps) |
 | One-line installer | `irm …/install.ps1 \| iex` against a local web server holding the archive that Git produces for this repository: download, unpack, setup, start, browser test; second run as an update | **passed**; settings and database kept on update |
 | Publish to GitHub script | `push-to-github.ps1` against a local stand-in for GitHub: first publish, later change, nothing to do, staged secret, source hidden by an ignore rule, wrong account | **passed**: 332 files published, 0 private files, both safety stops work |
+| Publication on GitHub (12 November 2026) | `abhi-gupta2005/smart-irrigation-ai` was created and pushed with Git from the owner's computer after the owner approved a GitHub sign-in code. Checked through the GitHub API and by anonymous download | **done**: 332 files, 0 private files, commit identical to the local one, `install.ps1` and the archive download without signing in |
+| One-line installer from the real link | the real command with PowerShell 7 on Linux against GitHub | **download and unpack passed** (332 files, folder name with a space). Setup then stopped as designed, because that machine only had Python 3.10. The full run on Windows is still open |
 
 ## What each suite covers
 
@@ -121,7 +123,8 @@ These are the gaps. Each is also flagged where it matters in the code or documen
 | **Sending e-mail through an SMTP server** | No mail server | The code path that talks to SMTP has never delivered a message |
 | **Docker images** | No Docker daemon | `docker compose config` passes; the commands the images run were exercised directly, the images themselves were not built |
 | **The scripts on Windows itself** | No Windows machine | The PowerShell logic ran under PowerShell 7 on Linux. Not exercised: Windows PowerShell 5.1, the `.bat` launchers, installing Python / Node.js / Git / GitHub CLI through winget, separate server windows, the desktop shortcut |
-| **Real GitHub sign-in, repository creation and download** | The build environment has no access to the user's GitHub account | The Git steps were tested against a local repository and a stand-in for the `gh` tool; the one-line installer against a local copy of the archive |
+| **`push_to_github.bat` against the real GitHub** | The first publication was made directly with Git, not with this script | The script's Git steps were tested against a local repository and a stand-in for the `gh` tool; its `gh` sign-in and the winget installs have never run |
+| **The one-line installer beyond the download, on Windows** | No Windows machine | From the real link only download and unpack were observed; setup and start were tested from an identical local archive on Linux |
 | **The application on Windows, macOS, Safari, Firefox** | Tested on Linux with Chromium | Standard libraries are used throughout, but browser- or OS-specific issues are possible |
 | **Camera capture** | Headless test browser has no camera | The upload path is tested; `getUserMedia` capture is not |
 | **Water model on real field data** | None exists | All ML metrics come from simulation |

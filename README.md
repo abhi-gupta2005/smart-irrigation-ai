@@ -73,14 +73,14 @@ This table is deliberately blunt. Details and evidence are in [`docs/TESTING.md`
 | Weather (Open-Meteo) | Implemented; tested with recorded responses only, because the live service was not reachable from the build environment |
 | Supabase Auth / Storage, SMTP e-mail | Implemented behind switches; Supabase tested with mocked HTTP only, SMTP never against a real server |
 | Docker Compose | Configuration validated; images were not built (no Docker daemon in the build environment) |
-| Windows scripts (`setup`, `start`, `install.ps1`, `push_to_github`) | The PowerShell scripts were run end to end with PowerShell 7 on Linux (install, test, start, one-link install from a local copy of the archive, publish to a stand-in for GitHub). **They have not been run on Windows**: the `.bat` launchers, installing Python / Node.js / Git through winget, the separate server windows, the desktop shortcut and the real GitHub sign-in are unproven |
+| Windows scripts (`setup`, `start`, `install.ps1`, `push_to_github`) | The PowerShell scripts were run end to end with PowerShell 7 on Linux (install, test, start, one-link install from a local copy of the archive, publish to a stand-in for GitHub). **They have not been run on Windows**: the `.bat` launchers, installing Python / Node.js / Git through winget, the separate server windows, the desktop shortcut and `push_to_github.bat` itself are unproven. From the real installer link, only the download and unpack stage has been observed |
 
-## Publishing your copy to GitHub
+## Publishing changes to GitHub
 
-Double-click **`push_to_github.bat`**. It installs Git and the GitHub command-line tool if
-needed, asks you to sign in to GitHub in your browser (a one-time code; your password never
-passes through the script), creates `abhi-gupta2005/smart-irrigation-ai` if it does not exist
-and pushes the project. Run it again whenever you want to publish later changes.
+This project lives at <https://github.com/abhi-gupta2005/smart-irrigation-ai>. To publish
+later changes from your copy, double-click **`push_to_github.bat`**. It installs Git and the
+GitHub command-line tool if needed, asks you to sign in to GitHub in your browser (a one-time
+code; your password never passes through the script), commits what changed and pushes it.
 
 Private files never leave your computer: `backend\.env`, `firmware\include\secrets.h`, MQTT
 certificates and passwords, the local database and uploaded crop photos are excluded by
