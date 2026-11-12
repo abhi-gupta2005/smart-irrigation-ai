@@ -131,6 +131,14 @@ if ($LASTEXITCODE -ne 0) { Fail "Could not connect Git to your GitHub sign-in ('
 Write-Step "[3/4] Preparing the local Git repository ..."
 Set-Location $Root
 $firstCommit = $false
+if ((Test-Path (Combine $Root ".git")) -and -not (Test-Command { git rev-parse --git-dir })) {
+    # Git refuses to work in a folder that it thinks belongs to another user (typical for
+    # external or FAT-formatted drives). Tell Git that this folder is yours, then try again.
+    & git config --global --add safe.directory ($Root -replace '\\', '/')
+    if (-not (Test-Command { git rev-parse --git-dir })) {
+        Fail "Git cannot read the repository in $Root. Open a terminal there and run 'git status' to see why."
+    }
+}
 if (-not (Test-Path (Combine $Root ".git"))) {
     & git init
     if ($LASTEXITCODE -ne 0) { Fail "'git init' failed." }
